@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confess Lucu Banget 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins', sans-serif;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9ad5,#ffd6ec);
+  transition:1s;
+}
+
+/* FADE */
+.fade{
+  animation:fade 0.7s ease;
+}
+@keyframes fade{
+  from{opacity:0;transform:scale(0.9);}
+  to{opacity:1;transform:scale(1);}
+}
+
+/* FRAME LUCU BANGET */
+.box{
+  width:90%;
+  max-width:380px;
+  padding:25px;
+  border-radius:30px;
+  text-align:center;
+  background:linear-gradient(145deg,#fff,#ffe4f2);
+  border:6px dashed #ff8acb;
+  box-shadow:0 0 30px rgba(255,105,180,0.6);
+  position:relative;
+}
+
+/* TITLE */
+h1{
+  font-family:'Pacifico', cursive;
+  color:#ff4da6;
+}
+
+/* TEXT */
+p{
+  margin-top:15px;
+  font-size:17px;
+  line-height:1.5;
+}
+
+/* BUTTON */
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  background:#ff69b4;
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+/* SURAT */
+.letter{
+  font-size:85px;
+  cursor:pointer;
+  animation:bounce 1s infinite, glow 2s infinite alternate;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+@keyframes glow{
+  from{text-shadow:0 0 5px pink;}
+  to{text-shadow:0 0 20px hotpink;}
+}
+
+/* GLITTER */
+.glitter{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:gold;
+  animation:float linear infinite;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-10vh);}
+}
+
+/* STAR */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  animation:twinkle 2s infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+
+/* HIDDEN */
+.hidden{display:none;}
+
+/* TOPBAR */
+.topbar{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  padding:10px;
+  text-align:center;
+  font-family:'Pacifico';
+  background:rgba(255,255,255,0.3);
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- STAGE 1 -->
+<div class="box fade" id="s1">
+  <h1>Hai Kamu 💌</h1>
+  <div class="letter" onclick="go(2)">💌</div>
+  <p>Klik suratnya ya… aku deg-degan nungguin 😳</p>
+</div>
+
+<!-- STAGE 2 -->
+<div class="box hidden" id="s2">
+  <h1>Aku Mau Ngomong 😖</h1>
+  <p id="typing"></p>
+  <button id="next" class="hidden" onclick="go(3)">Klik ini 👉</button>
+</div>
+
+<!-- STAGE 3 -->
+<div class="box hidden" id="s3">
+  <h1>Jadi Gini... 💖</h1>
+  <p>Mau gak jadi pacarku? 🥺👉👈</p>
+  <button onclick="accept()">Terima 💘</button>
+  <button onclick="reject()">Tolak 💔</button>
+</div>
+
+<script>
+function go(n){
+  ["s1","s2","s3"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  let el=document.getElementById("s"+n);
+  el.classList.remove("hidden");
+  el.classList.add("fade");
+
+  if(n==2) typing();
+}
+
+/* TYPING */
+let text="Aku cuma mau bilang aku suka kamu\naku suka kamu dari lama jadi plis terima kalo nggak\nya gapapa lagian kita cuma temen tapi aku mau lebih dari itu dan gak mau ada hubungan yang gak pasti aj,jadi terima perasaanku";
+
+let i=0;
+function typing(){
+  let el=document.getElementById("typing");
+  let int=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length){
+      clearInterval(int);
+      setTimeout(()=>{
+        document.getElementById("next").classList.remove("hidden");
+      },3000);
+    }
+  },35);
+}
+
+/* ACCEPT */
+function accept(){
+  document.body.innerHTML="";
+  document.body.style.background="pink";
+
+  let bar=document.createElement("div");
+  bar.className="topbar";
+  bar.innerText="iya 💖 (klik untuk keluar)";
+  bar.onclick=()=>window.close();
+  document.body.appendChild(bar);
+
+  let text=document.createElement("h1");
+  text.innerText="ok makasih yaaa,udh nerima aku thanks, aku bakal sayang sama kamu, jadi klo ada masalah bilang aj ke aku";
+  text.style.color="white";
+  text.style.textAlign="center";
+  text.style.marginTop="45%";
+  document.body.appendChild(text);
+
+  glitter(80);
+}
+
+/* REJECT */
+function reject(){
+  document.body.innerHTML="";
+  document.body.style.background="black";
+
+  let bar=document.createElement("div");
+  bar.className="topbar";
+  bar.innerText="keluar";
+  bar.onclick=()=>window.close();
+  document.body.appendChild(bar);
+
+  let text=document.createElement("h1");
+  text.innerText="ok lah aku paham maksudmu jadi terima kasih, sekian aku pergi";
+  text.style.color="white";
+  text.style.textAlign="center";
+  text.style.marginTop="50%";
+  document.body.appendChild(text);
+
+  for(let i=0;i<150;i++){
+    let s=document.createElement("div");
+    s.className="star";
+    s.style.top=Math.random()*100+"vh";
+    s.style.left=Math.random()*100+"vw";
+    document.body.appendChild(s);
+  }
+}
+
+/* GLITTER */
+function glitter(n){
+  for(let i=0;i<n;i++){
+    let g=document.createElement("div");
+    g.className="glitter";
+    g.style.left=Math.random()*100+"vw";
+    g.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(g);
+  }
+}
+glitter(50);
+</script>
+
+</body>
+</html>
